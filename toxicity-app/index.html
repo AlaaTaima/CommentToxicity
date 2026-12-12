@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comment toxicity checker</title>
+  <meta name="description" content="Paste an English comment and see how toxic a neural network thinks it is, scored on six categories.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <section class="panel-left">
+      <h1>Is this comment toxic?</h1>
+      <p class="lead">Paste an English comment. A neural network trained on 160,000 Wikipedia comments scores it in six categories.</p>
+
+      <form id="form" novalidate>
+        <label class="sr-only" for="text">Comment to analyze</label>
+        <textarea id="text" name="text" rows="4" maxlength="{{ max_chars }}" placeholder="Type or paste a comment…"></textarea>
+        <div class="form-meta">
+          <span>Ctrl + Enter to analyze</span>
+          <span><span id="count">0</span> / {{ max_chars }}</span>
+        </div>
+
+        <button type="submit" id="go" class="btn">Analyze comment</button>
+
+        <div class="examples" role="group" aria-label="Example comments">
+          <span>Try an example:</span>
+          <button type="button" class="chip" data-text="Thanks, that was really helpful. Have a great day!">Friendly</button>
+          <button type="button" class="chip" data-text="You are such an idiot, nobody wants you here.">Insulting</button>
+          <button type="button" class="chip" data-text="Shut up you freaking loser, I hate you!">Angry</button>
+        </div>
+      </form>
+
+      <section class="results" aria-live="polite">
+        <p id="verdict" class="verdict">Type or pick an example to see the scores.</p>
+        <ul id="rows" class="rows"></ul>
+        <p class="fineprint">The line on each bar marks 50%, the point where a score counts as flagged. English only.</p>
+      </section>
+    </section>
+
+    <aside class="stage" aria-label="3D view of the scores">
+      <div id="orb" class="orb"></div>
+      <p class="stage-note">The sphere roughens and turns red as the highest score rises. Each small ball is one category and grows with its score.</p>
+    </aside>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="{{ url_for('static', filename='js/orb.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
