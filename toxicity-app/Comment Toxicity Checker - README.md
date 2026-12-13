@@ -1,7 +1,8 @@
 # Comment Toxicity Checker
 
-By Alaa Taima · [github.com/AlaaTaima/CommentToxicity](https://github.com/AlaaTaima/CommentToxicity)
-
+By :
+Alaa Taima · [github.com/AlaaTaima/CommentToxicity](https://github.com/AlaaTaima/CommentToxicity)
+Maryam Ahmed [https://github.com/zienab-98]
 A web app that reads an English comment and scores it on six kinds of toxicity. A neural network trained on about 160,000 Wikipedia comments produces the scores, and a 3D sphere in the browser reacts to the result.
 
 ## Overview
